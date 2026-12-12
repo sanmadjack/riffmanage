@@ -10,10 +10,7 @@ authors = [{ name = "Matthew Barbour", email = "sanmadjack@gmail.com" }]
 maintainers = [{ name = "Matthew Barbour", email = "sanmadjack@gmail.com" }]
 
 
-dependencies = [
-    "requests",
-    "fuzzywuzzy"
-]
+dependencies = ["requests", "fuzzywuzzy", "pathvalidate"]
 
 [project.urls]
 Issues = "https://github.com/sanmadjack/riffmanage/issues"

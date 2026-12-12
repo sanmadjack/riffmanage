@@ -3,6 +3,7 @@ from pathlib import Path
 import logging
 import json
 from .product import Product
+from pathvalidate import sanitize_filename
 
 
 def prepare_data_path() -> Path:
@@ -229,7 +230,7 @@ def generate_nfo_file(product: Product, path: str | Path):
 def organize_file(product: Product, file: Path):
     if not file.is_file():
         raise Exception(f"File does not exist: {file}")
-    path_name = f"{product.title} ({product.release_year})"
+    path_name = sanitize_filename(f"{product.title} ({product.release_year})")
     extension = file.suffixes[-1]
 
     target_path = file.parent / path_name
