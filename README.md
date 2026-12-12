@@ -1,6 +1,6 @@
 Setting up the environment for the tool:
 
-This tool was written to run on Linux, but in theory should work on any python platform. If you have a problem, go ahead and open an issue. There is no GUI, it i
+This tool was written to run on Linux, but in theory should work on any python platform. If you have a problem, go ahead and open an issue. There is no GUI, it is command line only.
 
 Install python 3 on your system.
 
