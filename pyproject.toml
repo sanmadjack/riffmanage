@@ -1,0 +1,40 @@
+[project]
+name = "riffmanage"
+description = "A rifftrax managing program"
+readme = "README.md"
+requires-python = ">= 3.8"
+license = "GPL-3.0-or-later"
+
+version = "0.1.0"
+authors = [{ name = "Matthew Barbour", email = "sanmadjack@gmail.com" }]
+maintainers = [{ name = "Matthew Barbour", email = "sanmadjack@gmail.com" }]
+
+
+dependencies = [
+    "requests",
+    "fuzzywuzzy"
+]
+
+[project.urls]
+Issues = "https://github.com/sanmadjack/riffmanage/issues"
+Repository = "https://github.com/sanmadjack/riffmanage.git"
+
+[project.scripts]
+riffsort = "riffsort.__main__:main"
+riffscrape = "riffscrape.__main__:main"
+
+[dependency-groups]
+dev = ["black", "lorem-text"]
+
+
+[tool.pyright]
+typeCheckingMode = "standard"
+
+[tool.setuptools]
+py-modules = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+filterwarnings = ["error::RuntimeWarning"]
