@@ -1,0 +1,49 @@
+{
+    "nid": 4021425,
+    "type": "product",
+    "title": "Riffing Club Card",
+    "path": "https://www.rifftrax.com/product/riffing-club-card",
+    "products": [
+        {
+            "product_id": 23339,
+            "sku": "Riffing-Club-Card",
+            "type": "product"
+        }
+    ],
+    "released": "2026-11-16T00:00:00-08:00",
+    "body": "Ever wanted to be part of a club? Now's your chance! \r\n\r\nJoin hundreds of others, including our 2026 MST3K Kickstarter backers, by becoming part of the RiffTrax Experiments Riffing Club!\r\n\r\nThe card is made of durable plastic (like a good membership card should be) and has a glossy side with the MST3K: TRE logo, and the other side is glossy, featuring an illustration by Len Peralta and a space where you can sign your name. \r\n\r\nYour Club Member Number will be randomly assigned.\r\n\r\nThank you, won't you?, for being a member of our little club.",
+    "poster": {
+        "uri": "https://www.rifftrax.com/sites/default/files/styles/poster_medium/public/posters/products/BackerClubCard-compSign%20%281%29.jpg",
+        "height": "600",
+        "width": "450"
+    },
+    "poster_full": {
+        "uri": "https://www.rifftrax.com/sites/default/files/posters/products/BackerClubCard-compSign%20%281%29.jpg",
+        "height": 713,
+        "width": 1088
+    },
+    "posters": [
+        {
+            "uri": "https://www.rifftrax.com/sites/default/files/posters/products/BackerClubCard-compSign%20%281%29.jpg",
+            "height": 713,
+            "width": 1088
+        },
+        {
+            "uri": "https://www.rifftrax.com/sites/default/files/posters/products/CardSide1.jpg",
+            "height": 713,
+            "width": 1088
+        },
+        {
+            "uri": "https://www.rifftrax.com/sites/default/files/posters/products/CardSideA.jpg",
+            "height": 713,
+            "width": 1088
+        }
+    ],
+    "collections": [
+        {
+            "tid": 1163,
+            "name": "MST3K: The RiffTrax Experiments",
+            "always": true
+        }
+    ]
+}

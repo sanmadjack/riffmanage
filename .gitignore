@@ -1,0 +1,5 @@
+/.venv
+/pyproject.toml
+/riffmanage.egg-info
+/src
+/tests

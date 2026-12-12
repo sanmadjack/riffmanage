@@ -1,0 +1,114 @@
+{
+    "nid": 4021443,
+    "type": "riff",
+    "title": "Christmas for Sweeney",
+    "path": "https://www.rifftrax.com/christmas-for-sweeney",
+    "products": [
+        {
+            "product_id": 23352,
+            "sku": "Short-ChristmasforSweeney-HD",
+            "type": "video_hd"
+        }
+    ],
+    "source": {
+        "type": {
+            "tid": 266,
+            "name": "Short film"
+        },
+        "genre": [
+            {
+                "tid": 151,
+                "name": "Drama"
+            }
+        ],
+        "decade": {
+            "tid": 206,
+            "name": "1950s"
+        }
+    },
+    "runtime": 24,
+    "released": "2026-12-11T00:00:00-08:00",
+    "short_description": "Sweeney rails against holiday commercialism with all the moral authority of a man who will later mug someone.",
+    "field_description": "<p>Ask kids everywhere: nothing says <em>Christmas like Sweeney</em>! Move aside Rudolph, Frosty, and inflatable Baby Yoda who\u2019s wearing a Santa hat for some reason, it\u2019s Sweeney time! Yes, it\u2019s <em>Christmas for Sweeney</em>, the short film that finally answers the question on everyone\u2019s mind this time of year\u2026 who the heck is Sweeney?</p>\r\n\r\n<p>Sweeney, as it turns out, is an extremely cranky newspaper editorialist. That\u2019s right, he\u2019s always in a bad mood even though he lives at a time when writing editorials for the paper kept a man wealthy enough to wear nice suits and persist on a steady diet of Scotch and cigarettes.&nbsp;</p>\r\n\r\n<p>Christmas for Sweeney follows him through an evening at a lunch counter that\u2019s inexplicably open on Christmas Eve \u2013 perhaps only open for Sweeney\u2019s sake? It\u2019s a good thing the restaurant is open, as it gives Sweeney a chance to harangue and complain about what\u2019s wrong with Christmas and society to every happy person unfortunate enough to walk in. Among other things, he\u2019s mad about how commercial Christmas has become, kind of like Charlie Brown \u2014 if Charlie Brown&nbsp;punched a guy and took his wallet. (Yes, Sweeney <em>actually</em> does this!)</p>\r\n\r\n<p>Join Mike, Kevin, and Bill for a very Sweeney Christmas with <em>Christmas for Sweeney</em>!</p>\r\n\r\n<p><br />\r\nWritten by: Mike Nelson, Conor Lastowka, Sean Thomason, Jason Miller, and Zachary Shatzer&nbsp;<br />\r\n&nbsp;</p>\r\n",
+    "poster": {
+        "uri": "https://www.rifftrax.com/sites/default/files/styles/poster_medium/public/images/posters/ChristmasForSweeney_Poster.jpg",
+        "height": "600",
+        "width": "450"
+    },
+    "poster_full": {
+        "uri": "https://www.rifftrax.com/sites/default/files/images/posters/ChristmasForSweeney_Poster.jpg",
+        "height": 1601,
+        "width": 1200
+    },
+    "posters": [
+        {
+            "uri": "https://www.rifftrax.com/sites/default/files/images/posters/ChristmasForSweeney_Poster.jpg",
+            "height": 1601,
+            "width": 1200
+        }
+    ],
+    "preview_image": {
+        "uri": "https://www.rifftrax.com/sites/default/files/images/previews/ChristmasForSweeney_YouTube1920x1080B.jpg",
+        "height": 1080,
+        "width": 1920
+    },
+    "title_art": {
+        "uri": "https://www.rifftrax.com/sites/default/files/styles/preview_image/public/titles/ChristmasForSweeney_title.png",
+        "height": 346,
+        "width": "750"
+    },
+    "tv_rating": {
+        "rating": "TV-14"
+    },
+    "riffers": [
+        {
+            "nid": 124,
+            "title": "Mike Nelson",
+            "path": "https://www.rifftrax.com/riffer/mike-nelson",
+            "photo": {
+                "uri": "https://www.rifftrax.com/sites/default/files/styles/die_cut/public/riffers/mike-square.jpg",
+                "height": "125",
+                "width": "125"
+            }
+        },
+        {
+            "nid": 125,
+            "title": "Kevin Murphy",
+            "path": "https://www.rifftrax.com/riffer/kevin-murphy",
+            "photo": {
+                "uri": "https://www.rifftrax.com/sites/default/files/styles/die_cut/public/riffers/kevin.jpg",
+                "height": "125",
+                "width": "125"
+            }
+        },
+        {
+            "nid": 126,
+            "title": "Bill Corbett",
+            "path": "https://www.rifftrax.com/riffer/bill-corbett",
+            "photo": {
+                "uri": "https://www.rifftrax.com/sites/default/files/styles/die_cut/public/riffers/bill_corbett_3.jpg",
+                "height": "125",
+                "width": "125"
+            }
+        }
+    ],
+    "how_to_watch": [
+        {
+            "tid": 696,
+            "name": "Closed Captions"
+        }
+    ],
+    "collections": [
+        {
+            "tid": 61,
+            "name": "Christmas"
+        }
+    ],
+    "preview_video": {
+        "media_id": "k1W2lQfB"
+    },
+    "hero": {
+        "media_id": "qNbmSuIx"
+    },
+    "average_rating": 20.329
+}

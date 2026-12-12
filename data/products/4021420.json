@@ -1,0 +1,166 @@
+{
+    "nid": 4021420,
+    "type": "riff",
+    "title": "MST3K: Space Raiders (RiffTrax Experiment 04)",
+    "path": "https://www.rifftrax.com/mst3k-space-raiders-rifftrax-experiment-04",
+    "products": [
+        {
+            "product_id": 23334,
+            "sku": "MST3K-TRE-04-SpaceRaiders",
+            "type": "video"
+        },
+        {
+            "product_id": 23335,
+            "sku": "MST3K-TRE-04-SpaceRaiders-HD",
+            "type": "video_hd"
+        }
+    ],
+    "source": {
+        "type": {
+            "tid": 261,
+            "name": "Feature film"
+        },
+        "genre": [
+            {
+                "tid": 111,
+                "name": "Adventure"
+            },
+            {
+                "tid": 191,
+                "name": "Science fiction"
+            },
+            {
+                "tid": 196,
+                "name": "Space"
+            }
+        ],
+        "decade": {
+            "tid": 221,
+            "name": "1980s"
+        }
+    },
+    "runtime": 90,
+    "released": "2026-11-20T00:00:00-08:00",
+    "short_description": "A young stowaway joins a crew of murderous space pirates for a series of thrilling adventures.",
+    "field_description": "<p><em>Space Raiders</em> is a space opera from the galactic wave of '80s <em>Star Wars</em> knockoffs, produced by the one and only Roger Corman. Somehow the movie bombed, even though Corman knew exactly which elements of <em>Star Wars</em> the public were looking for. First, Vince Edwards of 1960's medical drama <em>Ben Casey</em> as an aging Han Solo type. Second, David Mendenhall, the child actor we all know and love from the Sly Stallone arm wrestling trucker epic <em>Over the Top</em>. Third, an alien very similar to everyone\u2019s favorite <em>Star Wars</em> character, Mr. Spock. And finally, lots and lots of cans of Killian\u2019s Irish Red, apparently the only beer brand available in the cosmos. There\u2019s nothing like an ice cold red lager when you\u2019re looking to raid some space!</p>\r\n\r\n<p>It\u2019s a sweet and simple tale: Young Peter chases a claymation insect through a space station and winds up stowing away on a pirate ship. Captain Hawk (yes, the kid from Over the Top was in another movie with someone named Hawk), his occasionally psychic alien pal Flightplan, and the rest of the ragtag crew adventure through space and try to avoid destruction by a gigantic robot death ship which Obi-Wan Kenobi might describe as \u201cno moon, like not even close to a moon, what the heck is that thing.\u201d There\u2019s a cantina with a band and an alien prostitute, because this movie is for kids! And a triumphant James Horner score that true Corman-heads might recognize from a film he made just three years before this one, <em>Battle Beyond the Stars</em>. It was due for a comeback!</p>\r\n\r\n<p>Who forces Mike and the bots to endure this special dose of deep hurting in deep space? None other than Dr. Forrester and TV\u2019s Frank, back in action and evil as ever! They\u2019ve even brought a short to kick things off. It\u2019s about a monkey and an organ grinder, because an organ grinder without a monkey is just sad.</p>\r\n\r\n<p>Buckle up for action, or at least a grumpy alcoholic captain and his child sidekick gradually getting all their friends killed. Mike, Servo, Crow, Dr. F and TV\u2019s Frank, all aboard for <em>Space Raiders</em>!</p>\r\n",
+    "poster": {
+        "uri": "https://www.rifftrax.com/sites/default/files/styles/poster_medium/public/images/posters/MST3K_RiffTraxExperiments_SpaceRaiders_Poster.jpg",
+        "alt": "Poster art by Jen Albright",
+        "height": "600",
+        "width": "450"
+    },
+    "poster_full": {
+        "uri": "https://www.rifftrax.com/sites/default/files/images/posters/MST3K_RiffTraxExperiments_SpaceRaiders_Poster.jpg",
+        "alt": "Poster art by Jen Albright",
+        "height": 1601,
+        "width": 1200
+    },
+    "posters": [
+        {
+            "uri": "https://www.rifftrax.com/sites/default/files/images/posters/MST3K_RiffTraxExperiments_SpaceRaiders_Poster.jpg",
+            "alt": "Poster art by Jen Albright",
+            "height": 1601,
+            "width": 1200
+        }
+    ],
+    "preview_image": {
+        "uri": "https://www.rifftrax.com/sites/default/files/images/previews/MST3K_RiffTraxExperiments_SpaceRaiders_1920x1080Social_0.jpg",
+        "height": 1080,
+        "width": 1920
+    },
+    "title_art": {
+        "uri": "https://www.rifftrax.com/sites/default/files/styles/preview_image/public/titles/MST3K_RiffTraxExperiments_SpaceRaiders_title_1.png",
+        "height": 422,
+        "width": "750"
+    },
+    "tv_rating": {
+        "rating": "TV-14",
+        "descriptors": [
+            "V"
+        ],
+        "tags": [
+            "Flashing lights",
+            "Violence"
+        ]
+    },
+    "riffers": [
+        {
+            "nid": 124,
+            "title": "Mike Nelson",
+            "path": "https://www.rifftrax.com/riffer/mike-nelson",
+            "photo": {
+                "uri": "https://www.rifftrax.com/sites/default/files/styles/die_cut/public/riffers/mike-square.jpg",
+                "height": "125",
+                "width": "125"
+            }
+        },
+        {
+            "nid": 125,
+            "title": "Kevin Murphy",
+            "path": "https://www.rifftrax.com/riffer/kevin-murphy",
+            "photo": {
+                "uri": "https://www.rifftrax.com/sites/default/files/styles/die_cut/public/riffers/kevin.jpg",
+                "height": "125",
+                "width": "125"
+            }
+        },
+        {
+            "nid": 126,
+            "title": "Bill Corbett",
+            "path": "https://www.rifftrax.com/riffer/bill-corbett",
+            "photo": {
+                "uri": "https://www.rifftrax.com/sites/default/files/styles/die_cut/public/riffers/bill_corbett_3.jpg",
+                "height": "125",
+                "width": "125"
+            }
+        },
+        {
+            "nid": 4021013,
+            "title": "Trace Beaulieu",
+            "path": "https://www.rifftrax.com/riffer/trace-beaulieu",
+            "photo": {
+                "uri": "https://www.rifftrax.com/sites/default/files/styles/die_cut/public/riffers/Trace-YT.jpg",
+                "height": "125",
+                "width": "125"
+            }
+        },
+        {
+            "nid": 4021014,
+            "title": "Frank Conniff",
+            "path": "https://www.rifftrax.com/riffer/frank-conniff",
+            "photo": {
+                "uri": "https://www.rifftrax.com/sites/default/files/styles/die_cut/public/riffers/Frank.jpg",
+                "height": "125",
+                "width": "125"
+            }
+        }
+    ],
+    "how_to_watch": [
+        {
+            "tid": 696,
+            "name": "Closed Captions"
+        }
+    ],
+    "collections": [
+        {
+            "tid": 411,
+            "name": "Aliens"
+        },
+        {
+            "tid": 1163,
+            "name": "MST3K: The RiffTrax Experiments",
+            "always": true
+        },
+        {
+            "tid": 591,
+            "name": "MST3K Episodes"
+        }
+    ],
+    "preview_video": {
+        "media_id": "22XDEFUy"
+    },
+    "hero": {
+        "media_id": "WhKPJaGv"
+    },
+    "average_rating": 55.7035
+}
