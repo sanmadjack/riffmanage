@@ -17,4 +17,6 @@ This tool works in two steps, downloading the product information from rifftrax.
 
 To download the rifftrax data, run riffscrape. The data and images are stored in the .riffmanage folder inside your home folder.
 
-Then run riffsort in the folder containing your rifftrax videos. The videos must all be in the root folder, subfolders will be ignored. Identified videos will be sorted into subfolders, and the needed nfo and image files will be placed in the folder. vtt subtitles will also be scanned and identified in a separate scan step. 
+Then run riffsort in the folder containing your rifftrax videos. The videos must all be in the root folder, subfolders will be ignored. Identified videos will be sorted into subfolders, and the needed nfo and image files will be placed in the folder. 
+
+(NOT YET, but )vtt subtitles will also be scanned and identified in a separate scan step. 
