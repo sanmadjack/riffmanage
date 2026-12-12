@@ -17,32 +17,32 @@ def main():
     print("Loading known rifftrax products...")
     products = get_all_product_data()
     print(f"{len(products)} products loaded")
-    
+
     for item in cwd.iterdir():
         if item.is_file():
-            file_name = item.name 
-            base_name = item.name[:-len("".join(item.suffixes))]
+            file_name = item.name
+            base_name = item.name[: -len("".join(item.suffixes))]
             if item.suffixes[-1] in video_extensions:
                 print(f"Checking video {base_name}")
                 results = search_for_product(products=products, query=base_name)
-                i = 1
-                for result in results:
-                    print(f"{1}: {result.title}")
-                    i += 1
-                name = input("Please select the matching item: ")
+                for index, result in enumerate(results):
+                    print(f"{index+1}: {result.title}")
+                selection_index = int(input("Please select the matching item: ")) - 1
+                selection = results[selection_index]
+
+                organize_file(product=selection, file=item)
 
 
-def search_for_product(products: dict[int,Product], query:str, limit:int = 10) -> list[Product]:
-    ratios: dict[int, int]  = {}
+def search_for_product(
+    products: dict[int, Product], query: str, limit: int = 5
+) -> list[Product]:
+    ratios: dict[int, int] = {}
     for id, data in products.items():
         ratio = fuzz.ratio(query, data.title)
         ratios[id] = ratio
 
-    output = sorted(ratios, key=ratios.get, reverse=True)[:10]
-    return []
-
-    
-    
+    output = sorted(ratios, key=ratios.get, reverse=True)[:limit]
+    return [products[x] for x in output]
 
 
 if __name__ == "__main__":

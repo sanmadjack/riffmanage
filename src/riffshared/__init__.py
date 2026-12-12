@@ -136,6 +136,26 @@ def write_product_preview(id: int, data) -> Path:
     return file_path
 
 
+def get_riffer_image_path(name: str) -> Path:
+    data_path = prepare_data_path() / "riffers"
+    data_path.mkdir(parents=True, exist_ok=True)
+    file_path = data_path / f"{name.replace(" ","_")}.jpg"
+    return file_path.resolve()
+
+
+def check_for_riffer_image(name: str) -> bool:
+    file_path = get_riffer_image_path(name=name)
+    return file_path.exists()
+
+
+def write_riffer_image(name: str, data) -> Path:
+    file_path = get_riffer_image_path(name=name)
+    with open(file_path, "wb") as file:
+        file.write(data)
+
+    return file_path
+
+
 def get_product_subtitles_path(id: int) -> Path:
     data_path = prepare_data_path() / "subtitles"
     data_path.mkdir(parents=True, exist_ok=True)
@@ -148,11 +168,14 @@ def check_for_product_subtitles(id: int) -> bool:
     return file_path.exists()
 
 
-def generate_nfo_file(product: Product, path: str):
+def generate_nfo_file(product: Product, path: str | Path):
     movie = ET.Element("movie")
 
     title = ET.SubElement(movie, "title")
     title.text = product.title
+
+    year = ET.SubElement(movie, "year")
+    year.text = str(product.release_year)
 
     mpaa = ET.SubElement(movie, "mpaa")
     mpaa.text = product.content_rating
@@ -163,8 +186,11 @@ def generate_nfo_file(product: Product, path: str):
     plot = ET.SubElement(movie, "plot")
     plot.text = product.description
 
+    outline = ET.SubElement(movie, "outline")
+    outline.text = product.description
+
     uniqueid = ET.SubElement(movie, "uniqueid", type="rifftrax", default="true")
-    uniqueid.text = product.id
+    uniqueid.text = str(product.id)
 
     for genre_name in product.genres:
         genre = ET.SubElement(movie, "genre")
@@ -185,15 +211,59 @@ def generate_nfo_file(product: Product, path: str):
         actor = ET.SubElement(movie, "actor")
 
         name = ET.SubElement(actor, "name")
-        name.text = riffer.name
+        name.text = riffer
 
         role = ET.SubElement(actor, "role")
         role.text = "Riffer"
 
     ET.indent(movie, space="    ")
     tree = ET.ElementTree(movie)
-    tree.write(
-        path,
-        encoding="utf-8",
-        xml_declaration=True,
-    )
+    with open(path, "wb") as f:
+        tree.write(
+            f,
+            encoding="utf-8",
+            xml_declaration=True,
+        )
+
+
+def organize_file(product: Product, file: Path):
+    if not file.is_file():
+        raise Exception(f"File does not exist: {file}")
+    path_name = f"{product.title} ({product.release_year})"
+    extension = file.suffixes[-1]
+
+    target_path = file.parent / path_name
+    target_path.mkdir(parents=True, exist_ok=True)
+
+    target_file_path = target_path / f"{path_name}{extension}"
+    target_nfo_path = target_path / f"movie.nfo"
+
+    if target_file_path.exists():
+        raise Exception(f"File {target_file_path} already exists")
+
+    target_nfo_path.unlink(missing_ok=True)
+    # raise Exception(f"File {target_nfo_path} already exists")
+
+    generate_nfo_file(product=product, path=target_nfo_path)
+
+    poster_path = get_product_poster_path(id=product.id)
+    if poster_path.is_file():
+        target_poster_path = target_path / "poster.jpg"
+        if not target_poster_path.exists():
+            poster_path.copy(target_poster_path)
+
+    logo_path = get_product_title_art_path(id=product.id)
+    if logo_path.is_file():
+        target_logo_path = target_path / "logo.png"
+        if not target_logo_path.exists():
+            logo_path.copy(target_logo_path)
+
+    for riffer in product.riffers:
+        if check_for_riffer_image(name=riffer):
+            source_image = get_riffer_image_path(name=riffer)
+            target_riffer_image = target_path / ".actors" / source_image.name
+            if not target_riffer_image.exists():
+                target_riffer_image.parent.mkdir(parents=True, exist_ok=True)
+                source_image.copy(target_riffer_image)
+
+    file.move(target_file_path)
