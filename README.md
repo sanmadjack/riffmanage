@@ -1,14 +1,16 @@
 Setting up the environment for the tool:
 
-This tool was written to run on Linux, but in theory should work on any python platform. If you have a problem, go ahead and open an issue.
+This tool was written to run on Linux, but in theory should work on any python platform. If you have a problem, go ahead and open an issue. There is no GUI, it i
 
 Install python 3 on your system.
 
-Run these commands in the project folder:
+Clone this repo, then run these commands in the repo folder:
+
 python3 -m venv .venv
-source .venv/bin/activate.fish
+source .venv/bin/activate
 python -m pip install --upgrade pip
 pip install -e .
+
 
 
 This tool works in two steps, downloading the product information from rifftrax.com and caching it on your computer, and then scanning your rifftrax files and renaming them and adding images and metadata to work with Kodi/Jellyfin (and anything else that is compatible with kodi nfo files).
