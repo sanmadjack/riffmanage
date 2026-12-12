@@ -27,7 +27,10 @@ def main():
                 results = search_for_product(products=products, query=base_name)
                 for index, result in enumerate(results):
                     print(f"{index+1}: {result.title}")
-                selection_index = int(input("Please select the matching item: ")) - 1
+                response = input("Please select the matching item, or S to skip: ")
+                if response.lower() == "s":
+                    continue
+                selection_index = int(response) - 1
                 selection = results[selection_index]
 
                 organize_file(product=selection, file=item)
