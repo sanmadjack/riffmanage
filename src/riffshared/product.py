@@ -6,7 +6,8 @@ class Product:
         self.__data: dict = data
         self.title: str = str(data["title"])  # This is to handle titles like "300"
         self.type: str = data["type"]
-        self.id: int = data["nid"]
+        self.id: str = str(data["nid"])
+        self.nid: int = data["nid"]
 
         self.content_rating: str | None = ""
         if "tv_rating" in data:

@@ -19,4 +19,7 @@ To download the rifftrax data, run riffscrape. The data and images are stored in
 
 Then run riffsort in the folder containing your rifftrax videos. The videos must all be in the root folder, subfolders will be ignored. Identified videos will be sorted into subfolders, and the needed nfo and image files will be placed in the folder. 
 
-(NOT YET, but )vtt subtitles will also be scanned and identified in a separate scan step. 
+vtt subtitles will also be scanned and identified in a separate scan step. 
+
+NOTES:
+iRiff data isn't currently available from the rifftrax site, so don't try to sort them.

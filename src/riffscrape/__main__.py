@@ -35,60 +35,61 @@ def main():
             logging.info(f"Found {data["type"]} named {data["title"]}, saving")
             write_product_file(id=product_id, content=response.text)
 
-        product_data = get_product_data(id=product_id)
+        product_datas = get_product_data(id=product_id)
 
-        for riffer in product_data.riffers:
-            if not check_for_riffer_image(name=riffer):
-                uri = product_data.getActorImageUrl(name=riffer)
-                if uri is None:
-                    logging.info(f"No image for riffer {riffer}")
+        for product_data in product_datas:
+            for riffer in product_data.riffers:
+                if not check_for_riffer_image(name=riffer):
+                    uri = product_data.getActorImageUrl(name=riffer)
+                    if uri is None:
+                        logging.info(f"No image for riffer {riffer}")
+                    else:
+                        logging.info(f"Downloading image for riffer {riffer}")
+                        response = requests.get(uri)
+                        response.raise_for_status()
+                        write_riffer_image(name=riffer, data=response.content)
+
+            if not check_for_product_poster(id=product_data.nid):
+                poster_url = product_data.getPosterUrl()
+                if poster_url is None:
+                    logging.info(
+                        f"No poster for {product_data.type} {product_data.title} ({product_data.id})"
+                    )
                 else:
-                    logging.info(f"Downloading image for riffer {riffer}")
-                    response = requests.get(uri)
+                    logging.info(
+                        f"Downloading poster for {product_data.type} {product_data.title} ({product_data.id})"
+                    )
+                    response = requests.get(poster_url)
                     response.raise_for_status()
-                    write_riffer_image(name=riffer, data=response.content)
+                    write_product_poster(id=product_data.nid, data=response.content)
 
-        if not check_for_product_poster(id=product_id):
-            poster_url = product_data.getPosterUrl()
-            if poster_url is None:
-                logging.info(
-                    f"No poster for {product_data.type} {product_data.title} ({product_data.id})"
-                )
-            else:
-                logging.info(
-                    f"Downloading poster for {product_data.type} {product_data.title} ({product_data.id})"
-                )
-                response = requests.get(poster_url)
-                response.raise_for_status()
-                write_product_poster(id=product_id, data=response.content)
+            if not check_for_product_title_art(id=product_data.nid):
+                title_art_url = product_data.getTitleArtUrl()
+                if title_art_url is None:
+                    logging.info(
+                        f"No title art for {product_data.type} {product_data.title} ({product_data.id})"
+                    )
+                else:
+                    logging.info(
+                        f"Downloading title art for {product_data.type} {product_data.title} ({product_data.id})"
+                    )
+                    response = requests.get(title_art_url)
+                    response.raise_for_status()
+                    write_product_title_art(id=product_data.nid, data=response.content)
 
-        if not check_for_product_title_art(id=product_id):
-            title_art_url = product_data.getTitleArtUrl()
-            if title_art_url is None:
-                logging.info(
-                    f"No title art for {product_data.type} {product_data.title} ({product_data.id})"
-                )
-            else:
-                logging.info(
-                    f"Downloading title art for {product_data.type} {product_data.title} ({product_data.id})"
-                )
-                response = requests.get(title_art_url)
-                response.raise_for_status()
-                write_product_title_art(id=product_id, data=response.content)
-
-        if not check_for_product_preview(id=product_id):
-            preview_url = product_data.getPreviewUrl()
-            if preview_url is None:
-                logging.info(
-                    f"No title art for {product_data.type} {product_data.title} ({product_data.id})"
-                )
-            else:
-                logging.info(
-                    f"Downloading preview for {product_data.type} {product_data.title} ({product_data.id})"
-                )
-                response = requests.get(preview_url)
-                response.raise_for_status()
-                write_product_preview(id=product_id, data=response.content)
+            if not check_for_product_preview(id=product_data.nid):
+                preview_url = product_data.getPreviewUrl()
+                if preview_url is None:
+                    logging.info(
+                        f"No title art for {product_data.type} {product_data.title} ({product_data.id})"
+                    )
+                else:
+                    logging.info(
+                        f"Downloading preview for {product_data.type} {product_data.title} ({product_data.id})"
+                    )
+                    response = requests.get(preview_url)
+                    response.raise_for_status()
+                    write_product_preview(id=product_data.nid, data=response.content)
 
 
 if __name__ == "__main__":

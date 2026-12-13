@@ -5,6 +5,17 @@ import json
 from .product import Product
 from pathvalidate import sanitize_filename
 
+RED = "\033[31m"
+ORANGE = "\033[38;5;208m"
+GREEN = "\033[32m"
+YELLOW = "\033[33m"
+BLUE = "\033[34m"
+BOLD = "\033[1m"
+RESET = "\033[0m"
+
+
+COLOR_GRADES = [BLUE, GREEN, YELLOW, ORANGE, RED]
+
 
 def prepare_data_path() -> Path:
     user_data_dir = Path.home() / ".riffmanage"
@@ -59,20 +70,56 @@ def write_product_file(id: int, content) -> Path:
     return file_path
 
 
-def get_product_data(id: int) -> Product:
-    file_path = get_product_file_path(id=id)
-    with open(file_path, "r", encoding="utf-8") as file:
+# These IDs represent multiple videos. Fun.
+class SplitSpec:
+    def __init__(self, title_split: str, description_split: str) -> None:
+        self.title_split = title_split
+        self.description_split = description_split
+
+
+SPLIT_IDS: dict[int, SplitSpec] = {
+    4007241: SplitSpec(title_split="+", description_split="<h3>")
+}
+
+
+def load_product_json(path: Path) -> list[Product]:
+    with open(path, "r", encoding="utf-8") as file:
         data = json.load(file)
-        return Product(data)
+        product_data = Product(data)
+        id = product_data.nid
+
+        if id in SPLIT_IDS:
+            data1 = Product(data)
+            data2 = Product(data)
+            data1.id = f"{product_data.id}-1"
+            data2.id = f"{product_data.id}-2"
+            splits = product_data.title.split(SPLIT_IDS[id].title_split)
+            data1.title = splits[0].strip()
+            data2.title = splits[1].strip()
+
+            if product_data.description is not None:
+                description_split_index = product_data.description.index(
+                    SPLIT_IDS[id].description_split, 1
+                )
+                data1.description = product_data.description[:description_split_index]
+                data2.description = product_data.description[description_split_index:]
+            return [data1, data2]
+        else:
+            return [Product(data)]
 
 
-def get_all_product_data() -> dict[int, Product]:
+def get_product_data(id: int) -> list[Product]:
+    file_path = get_product_file_path(id=id)
+    return load_product_json(path=file_path)
+
+
+def get_all_product_data() -> dict[str, Product]:
     path = get_product_files_path()
-    output = {}
+    output: dict[str, Product] = {}
     for item in path.iterdir():
         if item.is_file() and item.suffix == ".json":
-            with open(item, "r", encoding="utf-8") as file:
-                data = Product(json.load(file))
+            datas = load_product_json(path=item)
+            for data in datas:
                 output[data.id] = data
     return output
 
@@ -227,7 +274,7 @@ def generate_nfo_file(product: Product, path: str | Path):
         )
 
 
-def organize_file(product: Product, file: Path):
+def organize_file(product: Product, file: Path, create_supporting_files: bool = True):
     if not file.is_file():
         raise Exception(f"File does not exist: {file}")
     path_name = sanitize_filename(f"{product.title} ({product.release_year})")
@@ -237,34 +284,36 @@ def organize_file(product: Product, file: Path):
     target_path.mkdir(parents=True, exist_ok=True)
 
     target_file_path = target_path / f"{path_name}{extension}"
-    target_nfo_path = target_path / f"movie.nfo"
 
     if target_file_path.exists():
         raise Exception(f"File {target_file_path} already exists")
 
-    target_nfo_path.unlink(missing_ok=True)
-    # raise Exception(f"File {target_nfo_path} already exists")
+    if create_supporting_files:
+        target_nfo_path = target_path / f"movie.nfo"
+        target_nfo_path.unlink(missing_ok=True)
+        generate_nfo_file(product=product, path=target_nfo_path)
 
-    generate_nfo_file(product=product, path=target_nfo_path)
+        poster_path = get_product_poster_path(id=product.nid)
+        if poster_path.is_file():
+            target_poster_path = target_path / "poster.jpg"
+            if not target_poster_path.exists():
+                poster_path.copy(target_poster_path)
 
-    poster_path = get_product_poster_path(id=product.id)
-    if poster_path.is_file():
-        target_poster_path = target_path / "poster.jpg"
-        if not target_poster_path.exists():
-            poster_path.copy(target_poster_path)
+        logo_path = get_product_title_art_path(id=product.nid)
+        if logo_path.is_file():
+            target_logo_path = target_path / "logo.png"
+            if not target_logo_path.exists():
+                logo_path.copy(target_logo_path)
 
-    logo_path = get_product_title_art_path(id=product.id)
-    if logo_path.is_file():
-        target_logo_path = target_path / "logo.png"
-        if not target_logo_path.exists():
-            logo_path.copy(target_logo_path)
-
-    for riffer in product.riffers:
-        if check_for_riffer_image(name=riffer):
-            source_image = get_riffer_image_path(name=riffer)
-            target_riffer_image = target_path / ".actors" / source_image.name
-            if not target_riffer_image.exists():
-                target_riffer_image.parent.mkdir(parents=True, exist_ok=True)
-                source_image.copy(target_riffer_image)
+        for riffer in product.riffers:
+            if check_for_riffer_image(name=riffer):
+                source_image = get_riffer_image_path(name=riffer)
+                target_riffer_image = target_path / ".actors" / source_image.name
+                if not target_riffer_image.exists():
+                    target_riffer_image.parent.mkdir(parents=True, exist_ok=True)
+                    source_image.copy(target_riffer_image)
 
     file.move(target_file_path)
+    print(
+        f"Moved {YELLOW}{file.name}{RESET} to {GREEN}{path_name}/{target_file_path.name}{RESET}"
+    )
